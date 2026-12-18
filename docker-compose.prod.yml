@@ -1,0 +1,42 @@
+# Usage : DOMAIN=api.votre-domaine.exemple.com docker compose -f docker-compose.prod.yml up -d --build
+#
+# Ce fichier lance uniquement le backend (API) et un reverse proxy Caddy devant
+# lui, avec HTTPS automatique. Le frontend n'est plus lancé ici : il est buildé
+# et publié sur GitHub Pages (voir .github/workflows/deploy-pages.yml). Le
+# backend n'est jamais exposé directement sur Internet, seul Caddy (sur le
+# réseau Docker interne) peut l'appeler.
+
+services:
+  backend:
+    build: ./backend
+    container_name: campusdesk-backend
+    env_file:
+      - ./backend/.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - campusdesk
+
+  proxy:
+    build: ./proxy
+    container_name: campusdesk-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN:?Variable DOMAIN manquante (ex. api.votre-domaine.exemple.com)}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+    networks:
+      - campusdesk
+
+networks:
+  campusdesk:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,26 @@
+{
+    "name": "campusdesk/rag-backend",
+    "type": "project",
+    "description": "API Symfony pour l'assistant RAG CampusDesk",
+    "require": {
+        "php": ">=8.2",
+        "symfony/framework-bundle": "^7.1",
+        "symfony/runtime": "^7.1",
+        "symfony/http-client": "^7.1",
+        "symfony/dotenv": "^7.1",
+        "symfony/yaml": "^7.1",
+        "symfony/console": "^7.1",
+        "symfony/routing": "^7.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "symfony/runtime": true
+        },
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

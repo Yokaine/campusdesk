@@ -1,0 +1,16 @@
+# Étape 1 : build des fichiers statiques (HTML/JS/CSS)
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package.json ./
+RUN npm install
+COPY . .
+# VITE_API_URL vide = les appels se font sur le même domaine que le site,
+# en relatif ("/api/question") ; c'est Caddy qui redirige ensuite vers le backend.
+ENV VITE_API_URL=
+RUN npm run build
+
+# Étape 2 : Caddy sert ces fichiers ET fait reverse proxy vers le backend.
+FROM caddy:2-alpine
+COPY --from=build /app/dist /srv
+COPY Caddyfile /etc/caddy/Caddyfile
+EXPOSE 80 443

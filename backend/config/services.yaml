@@ -1,0 +1,21 @@
+parameters:
+    app.openai_model: '%env(OPENAI_MODEL)%'
+    app.openai_embedding_model: '%env(OPENAI_EMBEDDING_MODEL)%'
+    app.cors_allow_origin: '%env(CORS_ALLOW_ORIGIN)%'
+    app.openai_base_url: '%env(OPENAI_BASE_URL)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $apiKey: '%env(OPENAI_API_KEY)%'
+            string $modeleChat: '%app.openai_model%'
+            string $modeleEmbedding: '%app.openai_embedding_model%'
+            string $allowedOrigin: '%app.cors_allow_origin%'
+            string $baseUrl: '%app.openai_base_url%'
+
+    App\:
+        resource: '../src/*'
+        exclude:
+            - '../src/Kernel.php'
